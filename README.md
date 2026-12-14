@@ -1,19 +1,28 @@
-# Automated Equipment Anomaly Reporting & Escalation System
+## ⚙️ How It Works
+1. **Form submission** – A Microsoft Form collects Equipment ID, Issue Category, Severity (Critical / Major / Minor), and Description.
+2. **Trigger & retrieval** – Power Automate starts when a new response is submitted and retrieves the response details.
+3. **Central logging** – Every report is written to a Microsoft Lists log (`Equipment_Anomaly_Log`) with Status = Submitted.
+4. **Severity routing** – A condition checks whether Severity is Critical. Major and Minor reports are logged only.
+5. **Critical escalation** – Critical reports trigger a custom JSON Adaptive Card posted to Microsoft Teams (`adaptive-card/critical-alert-card.json`).
+6. **Approval & write-back** – A "Start and wait for an approval" action notifies the approver, and the decision is written back to the log item.
 
-An end-to-end low-code automation workflow built with **Microsoft Power Platform** to streamline semiconductor/manufacturing equipment anomaly reporting, automated logging, severity-based escalation, and managerial approval tracking.
+## 🖼️ Screenshots
+| Flow design | Teams alert card |
+|---|---|
+| ![Flow](assets/01-flow-architecture.png) | ![Teams](assets/02-teams-alert-card.png) |
 
-## 🎯 Problem & Solution
-* **Problem:** Manual anomaly reporting via emails or spreadsheets leads to delayed responses for critical equipment failures, inconsistent data logging, and lack of audit trails for approvals.
-* **Solution:** Built an automated pipeline that captures structured anomaly reports, logs them centrally, dynamically routes **Critical** incidents to Microsoft Teams via custom JSON Adaptive Cards, and automates approval status write-backs.
+| Approval | Log result |
+|---|---|
+| ![Approval](assets/03-approval-card.png) | ![Log](assets/04-lists-log-result.png) |
 
-## 🏗️ System Architecture
+## 🧰 Tools Used
+Microsoft Forms · Power Automate · Microsoft Lists · Microsoft Teams (Adaptive Cards) · Power Automate Approvals
 
-```mermaid
-graph TD
-    A[Microsoft Forms<br/>Equipment Anomaly Report] -->|Trigger| B[Power Automate<br/>Get Response Details]
-    B --> C[Microsoft Lists<br/>Log Entry: Status = Submitted]
-    C --> D{Severity == Critical?}
-    D -->|No: Major / Minor| E[End Flow<br/>Logged Only]
-    D -->|Yes: Critical| F[Microsoft Teams<br/>Post JSON Adaptive Card Alert]
-    F --> G[Power Automate Approvals<br/>Start & Wait for Approval]
-    G --> H[Microsoft Lists<br/>Update Status: Approve / Reject]
+## ⚠️ Limitations
+- Personal proof-of-concept built with simulated data; not deployed in a real production environment and has no real users.
+- Only the Critical path has escalation logic; Major/Minor are logged without notification.
+
+## 🔭 Possible Next Steps
+- Notification and SLA tracking for Major reports
+- Error handling and retry logic
+- A Power BI dashboard on top of the log to visualise anomaly trends by equipment and category
