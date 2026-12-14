@@ -38,17 +38,17 @@ graph TD
 ## 📸 Workflow Demo & Screenshots
 
 ### 1. Power Automate Flow Logic
-![Flow Architecture](assets/01-flow-architecture.png)
+![Flow Architecture](equipment-anomaly-workflow/assets/01-flow-architecture.png)
 
 ### 2. Real-Time Critical Alert (Teams Adaptive Card)
-Custom JSON payload located at [`adaptive-card/critical-alert-card.json`](adaptive-card/critical-alert-card.json).
-![Teams Alert](assets/02-teams-alert-card.png)
+Custom JSON payload located at [`adaptive-card/critical-alert-card.json`](equipment-anomaly-workflow/adaptive-card/critical-alert-card.json).
+![Teams Alert](equipment-anomaly-workflow/assets/02-teams-alert-card.png)
 
 ### 3. Automated Managerial Approval
-![Approval Card](assets/03-approval-card.png)
+![Approval Card](equipment-anomaly-workflow/assets/03-approval-card.png)
 
 ### 4. Automated Status Write-Back (Microsoft Lists)
-![Lists Log](assets/04-lists-log-result.png)
+![Lists Log](equipment-anomaly-workflow/assets/04-lists-log-result.png)
 
 ## ⚠️ Limitations
 * Personal proof-of-concept built with simulated data; not deployed in a real production environment and has no real users.
